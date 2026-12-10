@@ -1,0 +1,169 @@
+:root {
+  --bg-dark: #0a0a0c;
+  --text: #d8d4cc;
+  --accent: #b33a2b;
+  --gold: #c9a24b;
+  --dim: #6a6660;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  background-image: url("images/station.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6vh 8vw;
+}
+/* 背景图 */
+.scene-p1  { background-image: url("station.jpg"); }
+.scene-p2  { background-image: url("exit.jpg"); }
+.scene-p3  { background-image: url("follow.jpg"); }
+.scene-p4  { background-image: url("exit.jpg"); }
+.scene-p7  { background-image: url("two-doors.jpg"); }
+.scene-p9  { background-image: url("passage.jpg"); }
+.scene-p10 { background-image: url("wall-names.jpg"); }
+
+.scene-endA { background-image: url("endA-lost.jpg"); }
+.scene-endB { background-image: url("endB-escape.jpg"); }
+.scene-endC { background-image: url("endC-lost.jpg"); }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 0;
+  transition: background 1s ease;
+}
+
+.vignette {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center,
+    transparent 40%, rgba(0,0,0,0.85) 100%);
+  z-index: 1;
+}
+
+.story {
+  position: relative;
+  z-index: 2;
+  max-width: 660px;
+  line-height: 2.15;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+}
+
+.line { margin-bottom: 1.05em; opacity: 0; animation: fadeUp .8s forwards; }
+.line:nth-child(1) { animation-delay: .2s; }
+.line:nth-child(2) { animation-delay: .55s; }
+.line:nth-child(3) { animation-delay: .9s; }
+.line:nth-child(4) { animation-delay: 1.25s; }
+.line:nth-child(5) { animation-delay: 1.6s; }
+.line:nth-child(6) { animation-delay: 1.95s; }
+.line:nth-child(7) { animation-delay: 2.3s; }
+.line:nth-child(8) { animation-delay: 2.65s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.flicker {
+  position: fixed; inset: 0;
+  background: #fff; opacity: 0;
+  pointer-events: none; z-index: 3;
+  animation: flick 5s infinite;
+}
+@keyframes flick {
+  0%, 90%, 100% { opacity: 0; }
+  91% { opacity: .18; }
+  92% { opacity: 0; }
+  94% { opacity: .10; }
+  95% { opacity: 0; }
+}
+
+.choices {
+  margin-top: 2.6em;
+  display: flex;
+  flex-direction: column;
+  gap: .9em;
+}
+
+.choices a {
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid var(--dim);
+  padding: .95em 1.3em;
+  background: rgba(0,0,0,.45);
+  transition: all .3s ease;
+}
+.choices a::before {
+  content: "\203A";
+  margin-right: .8em;
+  color: var(--accent);
+  display: inline-block;
+  transition: transform .3s;
+}
+.choices a:hover,
+.choices a:focus-visible {
+  border-color: var(--accent);
+  background: rgba(179,58,43,.18);
+  transform: translateX(6px);
+  outline: none;
+}
+.choices a:hover::before { transform: translateX(4px); }
+
+/* 场景色调 */
+.scene-p1::before  { background: rgba(3, 3, 6, 0.72); }
+.scene-p2::before  { background: rgba(8, 10, 16, 0.66); }
+.scene-p3::before  { background: rgba(18, 4, 6, 0.66); }
+.scene-p4::before  { background: rgba(6, 6, 8, 0.72); }
+.scene-p5::before  { background: rgba(18, 14, 6, 0.60); }
+.scene-p6::before  { background: rgba(20, 8, 10, 0.68); }
+.scene-p7::before  { background: rgba(12, 8, 8, 0.68); }
+.scene-p8::before  { background: rgba(16, 2, 4, 0.70); }
+.scene-p9::before  { background: rgba(6, 8, 10, 0.70); }
+.scene-p10::before { background: rgba(10, 6, 6, 0.74); }
+
+.scene-endA::before { background: rgba(4, 4, 4, 0.78); }
+.scene-endB::before { background: rgba(28, 24, 10, 0.55); }
+.scene-endC::before { background: rgba(14, 2, 4, 0.78); }
+
+.ending-title {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  letter-spacing: .3em;
+  margin-bottom: 1.4em;
+  color: var(--accent);
+}
+.scene-endB .ending-title { color: var(--gold); }
+.scene-endB { color: var(--gold); }
+
+.ending-moral {
+  margin-top: 1.8em;
+  padding-top: 1.4em;
+  border-top: 1px solid var(--dim);
+  font-style: italic;
+  color: var(--dim);
+}
+
+.choices a.back { text-align: center; }
+
+/* HUD */
+.hud {
+  position: fixed; top: 18px; right: 22px;
+  z-index: 4;
+  display: flex; align-items: center; gap: 14px;
+  font-family: monospace; font-size: .8rem;
+  color: var(--dim); letter-spacing: .1em;
+}
+@keyframes backspin {
+  from { transform: translate(-50%, -100%) rotate(0deg); }
+  to   { transform: translate(-50%, -100%) rotate(-360deg); }
+}
